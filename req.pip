@@ -1,0 +1,6 @@
+Django==5.2
+pymysql
+cryptography
+django-filer
+easy-thumbnails
+django-admin-sortable2

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Космическое агентство</title>
+
+	{% load static %}
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.css"/>
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/css/lightgallery.css"/>
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/lightgallery.min.js"></script>
+
+	<style>
+
+		body{
+			background:#0c1117;
+			color:white;
+			font-family:system-ui;
+		}
+
+		.hero{
+			padding:100px 0;
+		}
+
+		.hero-title{
+			font-size:48px;
+			font-weight:700;
+		}
+
+		.hero-text{
+			color:#a7a7a7;
+			max-width:750px;
+		}
+
+		.feature{
+			text-align:center;
+			margin-bottom:30px;
+		}
+
+		.feature img{
+			width:40px;
+			margin-bottom:10px;
+		}
+
+		.photos{
+			background:#1a2230;
+			padding:80px 0;
+		}
+
+		.slider-main{
+			max-width:900px;
+			margin:0 auto;
+			position:relative;
+		}
+
+		.slider-main img{
+			width:100%;
+			height:500px;
+			object-fit:cover;
+			border-radius:12px;
+			cursor:pointer;
+		}
+
+		.slider-nav{
+			max-width:700px;
+			margin:30px auto 0;
+		}
+
+		.slider-nav .slick-slide{
+			padding:0 6px;
+		}
+
+		.slider-nav img{
+			height:80px;
+			width:120px;
+			object-fit:cover;
+			border-radius:8px;
+			cursor:pointer;
+			opacity:0.6;
+			transition:0.3s;
+		}
+
+		.slider-nav .slick-current img{
+			opacity:1;
+			border:2px solid white;
+		}
+
+		.slider-arrow{
+			position:absolute;
+			top:50%;
+			transform:translateY(-50%);
+			width:44px;
+			height:44px;
+			background:#ff3b30;
+			border-radius:50%;
+			border:none;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			cursor:pointer;
+			z-index:10;
+		}
+
+		.slider-arrow:hover{
+			background:#ff554a;
+		}
+
+		.slider-prev{
+			left:-60px;
+		}
+
+		.slider-next{
+			right:-60px;
+		}
+
+		.slider-arrow svg{
+			fill:white;
+			width:18px;
+			height:18px;
+		}
+
+		.login-btn{
+			background:#ff3b30;
+			border:none;
+			padding:8px 20px;
+			border-radius:6px;
+		}
+
+		@media (max-width:768px){
+
+			.hero{
+				padding:60px 0;
+				text-align:center;
+			}
+
+			.hero-title{
+				font-size:36px;
+			}
+
+			.slider-main img{
+				height:300px;
+			}
+
+			.slider-nav img{
+				width:90px;
+				height:65px;
+			}
+
+			.slider-prev{
+				left:-10px;
+			}
+
+			.slider-next{
+				right:-10px;
+			}
+
+		}
+
+	</style>
+</head>
+<body>
+
+
+	<nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+
+		<div class="container">
+
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<a class="navbar-brand" href="#">
+				<img src="{% static 'NASA_logo.svg' %}" height="40">
+			</a>
+
+			<div class="collapse navbar-collapse justify-content-center" id="menu">
+
+				<ul class="navbar-nav">
+
+					<li class="nav-item">
+						<a class="nav-link text-white" href="#features">Преимущества</a>
+					</li>
+
+					<li class="nav-item ms-lg-4">
+						<a class="nav-link text-white" href="#photos">Фотографии</a>
+					</li>
+
+				</ul>
+
+			</div>
+
+			<button class="login-btn text-white">
+				Вход
+			</button>
+
+		</div>
+
+	</nav>
+
+
+
+	<section class="hero">
+        <div align="center">
+
+            <h1 class="hero-title">
+                Космическое агентство
+            </h1>
+
+            <p class="hero-text mt-3">
+                Национальное управление по аэронавтике и исследованию космического пространства —
+                ведомство, относящееся к федеральному правительству
+                США и подчиняющееся непосредственно президенту США.
+            </p>
+
+        </div>
+
+		<div class="container">
+
+			<div class="row align-items-center d-flex flex-row">
+
+				<div class="col-lg-6 mt-4 mt-lg-0 order-2 order-lg-1">
+
+					<img src="{% static 'earth.svg' %}" class="img-fluid rounded">
+
+				</div>
+
+
+				<div id="features" class="col-12 col-lg-6 order-1 order-lg-2 mt-5">
+
+					<div class="row text-center">
+
+						<div class="col-6 feature">
+							<img src="{% static 'icons/shuttle.svg' %}">
+							<p>Спейс шаттлы — пилотируемые корабли</p>
+						</div>
+
+						<div class="col-6 feature">
+							<img src="{% static 'icons/telescope.svg' %}">
+							<p>Лучшее телескопическое оборудование</p>
+						</div>
+
+						<div class="col-6 feature">
+							<img src="{% static 'icons/moon.svg' %}">
+							<p>Исследовательские станции на Луне - шаг к новым открытиям</p>
+						</div>
+
+						<div class="col-6 feature">
+							<img src="{% static 'icons/medal.svg' %}">
+							<p>Золотая медаль по научным исследованиям</p>
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</section>
+
+
+
+	<section id="photos" class="photos">
+
+		<div class="container">
+
+			<h2 class="text-center mb-5">
+				Фотографии
+			</h2>
+
+			<div class="slider-main" id="lightgallery">
+
+				{% for img in images %}
+					<a href="{{ img.image.url }}">
+						<img src="{{ img.image.url }}" alt="{{ img.title }}">
+					</a>
+				{% endfor %}
+
+			</div>
+
+			<div class="slider-nav">
+
+				{% for img in images %}
+					<div>
+						<img src="{{ img.image.url }}">
+					</div>
+				{% endfor %}
+
+			</div>
+
+		</div>
+
+	</section>
+
+
+
+	<script>
+
+		const slider = $('.slider-main').slick({
+
+			slidesToShow:1,
+			arrows:false,
+			asNavFor:'.slider-nav'
+
+		});
+
+		$('.slider-nav').slick({
+
+			slidesToShow:5,
+			asNavFor:'.slider-main',
+			focusOnSelect:true,
+			arrows:false,
+
+			responsive:[
+				{
+					breakpoint:768,
+					settings:{
+						slidesToShow:3
+					}
+				}
+			]
+
+		});
+
+		$('.slider-main').append(`
+			<button class="slider-arrow slider-prev">
+				<svg viewBox="0 0 24 24">
+					<path d="M15 18l-6-6 6-6"/>
+				</svg>
+			</button>
+
+			<button class="slider-arrow slider-next">
+				<svg viewBox="0 0 24 24">
+					<path d="M9 6l6 6-6 6"/>
+				</svg>
+			</button>
+		`);
+
+		$('.slider-prev').click(function(){
+			slider.slick('slickPrev');
+		});
+
+		$('.slider-next').click(function(){
+			slider.slick('slickNext');
+		});
+
+		lightGallery(document.getElementById('lightgallery'), {
+			selector:'a'
+		});
+
+	</script>
+
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
